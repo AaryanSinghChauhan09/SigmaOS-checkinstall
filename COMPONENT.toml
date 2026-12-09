@@ -1,0 +1,17 @@
+[component]
+name = "SigmaOS-checkinstall"
+tier = 2
+stability = "implemented"
+language = "rust"
+license = "GPL-3.0-or-later"
+description = "checkinstall(8)-compatible install-manifest to .deb/dpkg-record generator"
+upstream = []
+
+[contract]
+provides = ["component"]
+depends_on = []
+
+[maturity]
+status = "Implemented"
+test_evidence = "8 unit tests; cargo test green"
+next_milestone = "maintainer-script generation, --fstrans backup mode, install interception"
