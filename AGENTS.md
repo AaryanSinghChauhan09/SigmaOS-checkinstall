@@ -28,3 +28,7 @@ cargo fmt --check
   `md5sums`/`conffiles` text renderers, and `build_deb` assembling a
   real `.deb` ar archive (`debian-binary` + `control.tar.gz` +
   `data.tar.gz` via tar+flate2).
+
+## Repository Skill
+
+- Read `.agents/skills/sigmaos-checkinstall-maintenance/SKILL.md` before changing code, tests, manifests, or documentation.
