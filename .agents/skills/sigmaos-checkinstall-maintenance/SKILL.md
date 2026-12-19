@@ -1,6 +1,6 @@
 ---
 name: sigmaos-checkinstall-maintenance
-description: Maintain SigmaOS-checkinstall (system): checkinstall(8)-compatible install-manifest to .deb/dpkg-record generator
+description: "Maintain SigmaOS-checkinstall (system): checkinstall(8)-compatible install-manifest to .deb/dpkg-record generator"
 ---
 
 # SigmaOS-checkinstall Maintenance & Parity Skill
