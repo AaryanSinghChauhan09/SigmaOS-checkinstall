@@ -15,7 +15,7 @@
 
 ## Contract
 
-- Provides:  component
+- Provides:  `checkinstall`, `sigmaos-checkinstall`
 - Depends on:  
 - Interconnect hook: `tools-sigmaos.sh`
 
