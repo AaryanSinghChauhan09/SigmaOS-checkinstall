@@ -4,7 +4,7 @@ checkinstall(8)-compatible install-manifest to .deb/dpkg-record generator
 
 ## Overview
 
-`SigmaOS-checkinstall` is a SigmaOS component repository. It follows the fleet-wide
+`SigmaOS-checkinstall` — checkinstall(8)-compatible install-manifest to .deb/dpkg-record generator. It follows the fleet-wide
 engineering principles: single responsibility, fail-fast errors, secure
 defaults, AAA-tested code, and SigmaOS identity only.
 
