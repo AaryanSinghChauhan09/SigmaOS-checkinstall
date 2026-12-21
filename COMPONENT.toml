@@ -8,7 +8,7 @@ description = "checkinstall(8)-compatible install-manifest to .deb/dpkg-record g
 upstream = []
 
 [contract]
-provides = ["component"]
+provides = ["checkinstall", "sigmaos-checkinstall"]
 depends_on = []
 
 [maturity]
