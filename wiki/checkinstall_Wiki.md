@@ -6,7 +6,7 @@ checkinstall(8)-compatible install-manifest to .deb/dpkg-record generator
 
 SigmaOS-checkinstall is a SigmaOS component. **Language:** rust · **Tier:** 2 · **Stability:** implemented
 
-**Provides:** `component`
+**Provides:** `checkinstall`, `sigmaos-checkinstall`
 
 **Depends on:** (none)
 
