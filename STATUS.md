@@ -30,6 +30,14 @@
 See `AGENTS.md` — it is the authoritative rule set (build/test gates, no-unsafe, AAA tests,
 GPL-3.0-or-later, SigmaOS identity, no upstream references, fail-fast, secure defaults).
 
+### Debian-Track Readiness (Debian/Mint-style stability)
+
+1. **Native fit** — this component generates `.deb`/dpkg records, so it
+   is a first-class citizen of the `trixie-sigmaos` suite; validate
+   generated packages with `dpkg-deb --info`/`lintian` before publish.
+2. **Signed publish** — packages it produces still enter the suite via
+   `SigmaOS-pkgs-deb` with maintainer signing (`SIGMAOS_DEB_SIGN_KEY`).
+
 <!-- sigmaos-whats-next:begin -->
 
 ## What's next
