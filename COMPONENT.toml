@@ -1,7 +1,7 @@
 [component]
 name = "SigmaOS-checkinstall"
 tier = 2
-stability = "implemented"
+stability = "beta"
 language = "rust"
 license = "GPL-3.0-or-later"
 description = "checkinstall(8)-compatible install-manifest to .deb/dpkg-record generator"
