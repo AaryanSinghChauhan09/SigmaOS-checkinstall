@@ -3,7 +3,7 @@
 - **Description:** checkinstall(8)-compatible install-manifest to .deb/dpkg-record generator
 - **Language:** rust · **Maturity:** Implemented
 - **Implementation:** Rust crate — 2 source file(s), ~754 non-empty LOC
-- **Tests:** `tests/` present
+- **Tests:** inline/unit tests detected
 - **Provides:** `checkinstall`, `sigmaos-checkinstall`
 
 ## CLI
