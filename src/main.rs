@@ -1,5 +1,6 @@
 // SPDX-License-Identifier: GPL-3.0-or-later
 #![forbid(unsafe_code)]
+#![deny(clippy::all)]
 //! checkinstall — turn a staging-root install into a .deb or dpkg record.
 
 use std::collections::BTreeSet;
@@ -28,7 +29,14 @@ const USAGE: &str = "usage: checkinstall [options] --root DIR <command>\n\
 \x20      --conffile=PATH   extra conffile (repeatable)\n\
 \x20      --no-auto-conffiles  disable /etc conffile detection\n\
 \x20      --output=FILE     .deb output path (default ./<name>_<ver>_<arch>.deb)\n\
-\x20  -h, --help            this help\n";
+\x20      --dry-run         plan build-deb without writing .deb\n\
+\x20      --json            machine-readable output\n\
+\x20  -h, --help            this help\n\
+\x20  -V, --version         print version\n";
+
+fn json_escape(s: &str) -> String {
+    format!("\"{}\"", s.replace('\\', "\\\\").replace('"', "\\\""))
+}
 
 fn main() -> ExitCode {
     let mut root: Option<PathBuf> = None;
@@ -37,12 +45,21 @@ fn main() -> ExitCode {
     let mut extra_conffiles: Vec<String> = Vec::new();
     let mut auto_conffiles = true;
     let mut output: Option<PathBuf> = None;
+    let mut dry_run = false;
+    let mut json = false;
     let mut positional: Vec<String> = Vec::new();
 
     for arg in env::args().skip(1) {
         if arg == "-h" || arg == "--help" {
             print!("{USAGE}");
             return ExitCode::SUCCESS;
+        } else if arg == "-V" || arg == "--version" {
+            println!("checkinstall {}", env!("CARGO_PKG_VERSION"));
+            return ExitCode::SUCCESS;
+        } else if arg == "--dry-run" {
+            dry_run = true;
+        } else if arg == "--json" {
+            json = true;
         } else if let Some(v) = arg.strip_prefix("--root=") {
             root = Some(PathBuf::from(v));
         } else if let Some(v) = arg.strip_prefix("--pkgname=") {
@@ -137,9 +154,34 @@ fn main() -> ExitCode {
                     meta.name, meta.version, meta.architecture
                 ))
             });
+            if dry_run {
+                if json {
+                    println!(
+                        "{{\"dry_run\":true,\"output\":{},\"name\":{},\"version\":{},\"arch\":{},\"conffiles\":{}}}",
+                        json_escape(&out.display().to_string()),
+                        json_escape(&meta.name),
+                        json_escape(&meta.version),
+                        json_escape(&meta.architecture),
+                        conffiles.len()
+                    );
+                } else {
+                    println!("[dry-run] would build {}", out.display());
+                }
+                return ExitCode::SUCCESS;
+            }
             match build_deb(&meta, &manifest, &conffiles, &out) {
                 Ok(()) => {
-                    println!("{}", out.display());
+                    if json {
+                        println!(
+                            "{{\"dry_run\":false,\"output\":{},\"name\":{},\"version\":{},\"arch\":{}}}",
+                            json_escape(&out.display().to_string()),
+                            json_escape(&meta.name),
+                            json_escape(&meta.version),
+                            json_escape(&meta.architecture)
+                        );
+                    } else {
+                        println!("{}", out.display());
+                    }
                     ExitCode::SUCCESS
                 }
                 Err(e) => {
