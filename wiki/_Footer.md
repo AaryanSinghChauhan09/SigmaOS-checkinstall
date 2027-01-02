@@ -1,0 +1,1 @@
+**SigmaOS-checkinstall** · [Repository](https://github.com/AaryanSinghChauhan09/SigmaOS-checkinstall) · [Issues](https://github.com/AaryanSinghChauhan09/SigmaOS-checkinstall/issues) · [SigmaOS Wiki](https://github.com/AaryanSinghChauhan09/SigmaOS/wiki)
