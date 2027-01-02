@@ -2,6 +2,7 @@
 
 - [Home](Home.md)
 - [checkinstall_Wiki](checkinstall_Wiki.md) — SigmaOS-checkinstall Component Wiki
+- [Development-Plan](Development-Plan.md) — SigmaOS-checkinstall — Development Plan
 
 ## Fleet
 
